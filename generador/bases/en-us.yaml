@@ -1,0 +1,24 @@
+# Distribución en inglés, tomada de config/corne.keymap.
+capas:
+  qwerty: |
+    esc         q w e r t    y u i   o   p   bksp
+    tab         a s d f g    h j k   l   ;*: '*"
+    shift*caps  z x c v b    n m ,*< .*> /*? del
+    ctrl home/win space/lower    enter/raise end alt*altgr
+  lower: |
+    ___ 0 1 2 3 -*_    ins pgup up   pgdn  prtsc ___
+    ___ / 4 5 6 =*+    ___ left down right ___   win+shift+s
+    ___ * 7 8 9 `*~    ~   menu ___  ___   ___   ___
+    ___ ___ ___    ___ ___ ___
+  raise: |
+    ___ !  @  #  $   %      ^ & * ( )  ___
+    f1  f2 f3 f4 f5  f6     - = [ ] |  f12
+    ___ f7 f8 f9 f10 f11    _ + { } \  `
+    ___ ___ ___    ___ ___ ___
+  adjust: |
+    bt.borrar bt.1       bt.2 bt.3        bt.4       bt.5      ___ ___             ___ ___ ___ ___
+    ___       led.color+ ___  led.brillo+ led.efecto ___       ___ bt.desconectar1 ___ ___ ___ ___
+    ___       led.color- ___  led.brillo- ___        led.on    ___ ___             ___ ___ ___ ___
+    ___ ___ ___    ___ ___ ___
+combinar:
+  - {si: [lower, raise], entonces: adjust}

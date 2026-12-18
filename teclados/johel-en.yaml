@@ -1,0 +1,12 @@
+# Equivale a config/corne.keymap de la rama master.
+nombre: Corne
+idioma: en-us
+base: en-us
+placa: nice_nano_v2
+pantalla: oled
+leds: 27
+
+atajos: [vscode]
+cambios:
+  qwerty:
+    end: end/vscode   # mantener Fin abre la capa VSCODE

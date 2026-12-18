@@ -1,0 +1,7 @@
+# Español latinoamericano, pasado de QMK (corne_ES_custom) a ZMK.
+nombre: Corne ES
+idioma: es-latam
+base: es-latam
+placa: nice_nano_v2
+pantalla: oled
+leds: 27

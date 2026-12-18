@@ -1,6 +1,68 @@
 name: Build ZMK firmware
 on: [push, pull_request, workflow_dispatch]
 
+permissions:
+  contents: read
+
 jobs:
-  build:
-    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3
+  generar:
+    name: Revisar fichas y generar
+    runs-on: ubuntu-latest
+    outputs:
+      matriz: ${{ steps.matriz.outputs.matriz }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python -m generador generar
+      - id: matriz
+        run: |
+          matriz="$(python -m generador matriz)"
+          echo "matriz=$matriz" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: configuracion-y-guias
+          path: salida
+
+  compilar:
+    name: ${{ matrix.teclado }} (${{ matrix.parte }})
+    needs: generar
+    runs-on: ubuntu-latest
+    container:
+      image: zmkfirmware/zmk-build-arm:3.5-branch   # Zephyr 3.5, el de ZMK v0.3
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.generar.outputs.matriz) }}
+    env:
+      TRABAJO: /tmp/zmk-config
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: configuracion-y-guias
+          path: salida
+      - name: Preparar configuración
+        run: |
+          mkdir -p "$TRABAJO"
+          cp -R "salida/${{ matrix.teclado }}/config" "$TRABAJO/config"
+      - name: Descargar ZMK
+        working-directory: /tmp/zmk-config
+        run: |
+          west init -l config
+          west update --fetch-opt=--filter=tree:0
+          west zephyr-export
+      - name: Compilar
+        working-directory: /tmp/zmk-config
+        run: >
+          west build -s zmk/app -d build -b "${{ matrix.placa }}" --
+          -DZMK_CONFIG="$TRABAJO/config" -DSHIELD="${{ matrix.shield }}"
+      - name: Nombrar firmware
+        run: |
+          mkdir firmware
+          cp "$TRABAJO/build/zephyr/zmk.uf2" "firmware/${{ matrix.teclado }}-${{ matrix.parte }}.uf2"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware-${{ matrix.teclado }}-${{ matrix.parte }}
+          path: firmware

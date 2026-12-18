@@ -1,0 +1,40 @@
+# Atajos de VS Code. Cada uno: [combinación, descripción para la guía].
+prefijo: vs
+atajos:
+  sel_all: [ctrl+a, Seleccionar todo]
+  copy: [ctrl+c, Copiar]
+  fnext: [ctrl+d, Añadir siguiente coincidencia]
+  find: [ctrl+f, Buscar]
+  replace: [ctrl+h, Reemplazar]
+  slctline: [ctrl+l, Seleccionar línea]
+  new: [ctrl+n, Archivo nuevo]
+  open: [ctrl+o, Abrir archivo]
+  qopen: [ctrl+p, Abrir rápido]
+  save: [ctrl+s, Guardar]
+  paste: [ctrl+v, Pegar]
+  close: [ctrl+w, Cerrar editor]
+  cut: [ctrl+x, Cortar]
+  redo: [ctrl+y, Rehacer]
+  undo: [ctrl+z, Deshacer]
+  tgcomment: [ctrl+/, Comentar línea]
+  sallwd: [ctrl+f2, Seleccionar coincidencias]
+  split: ['ctrl+\', Dividir editor]
+  indent: ['ctrl+]', Aumentar sangría]
+  outdent: ['ctrl+[', Reducir sangría]
+  qfix: [ctrl+., Corrección rápida]
+  zoom_in: [ctrl+=, Acercar]
+  zoom_out: [ctrl+-, Alejar]
+  dline: [ctrl+shift+k, Borrar línea]
+  symbols: [ctrl+shift+o, Ir a símbolo]
+  sproblems: [ctrl+shift+m, Ver problemas]
+  tblock: [shift+alt+a, Comentar bloque]
+  mlinedown: [alt+down, Bajar línea]
+  mlineup: [alt+up, Subir línea]
+  t_findword: [alt+w, Palabra completa]
+  pdefinition: [alt+f12, Ver definición]
+  references: [shift+f12, Ver referencias]
+capa: |
+  ___       vs.close              vs.t_findword ___       vs.replace vs.indent    vs.redo vs.mlineup   ___                     vs.open*vs.symbols vs.qopen     vs.references
+  vs.split  vs.sel_all*vs.tblock  vs.save       vs.fnext  vs.find    vs.outdent   ___     vs.mlinedown vs.dline                vs.slctline        vs.sallwd    vs.pdefinition
+  ___       vs.undo               vs.cut        vs.copy   vs.paste   ___          vs.new  vs.sproblems vs.zoom_in*vs.zoom_out  vs.qfix            vs.tgcomment ctrl+alt+del
+  ___ ___ ___  ___ ___ ___
